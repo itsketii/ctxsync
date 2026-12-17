@@ -2,8 +2,10 @@
 
 ---
 
-**EN** - Move a project between AI assistants (Claude, Gemini, Copilot, Mistral, Perplexity, Antigravity...) with minimal token cost.
-**FR** - Passer un projet d'une IA à une autre avec un coût minimal en tokens.
+**EN** - Move project context between AI assistants (Claude, Gemini, Copilot, Mistral, Perplexity, Antigravity...) with minimal token cost. ctxsync generates local instruction files that you can copy to each assistant's recognized location.
+**FR** - Transférer le contexte d'un projet entre assistants IA (Claude, Gemini, Copilot, Mistral, Perplexity, Antigravity...) avec un coût minimal en tokens. ctxsync génère des fichiers d'instructions locaux que tu peux copier vers l'emplacement reconnu par chaque assistant.
+
+**Latest release / Dernière version : [v1.0.0](https://github.com/itsketii/ctxsync/releases/tag/v1) (`v1`).**
 
 ## Idea / Principe
 

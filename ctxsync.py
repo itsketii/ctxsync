@@ -78,6 +78,20 @@ TEMPLATES = {
 ## Open questions / Questions ouvertes
 - ...
 """,
+    "PROMPT.md": """# Prompt pour remplir le contexte du projet
+
+Copie-colle le prompt ci-dessous dans une IA qui peut lire les fichiers du projet :
+
+---
+Analyse le projet ouvert pour m'aider à remplir ces trois fichiers :
+
+1. `.ai/PROJECT.md` : objectif, technologies, structure et commandes de lancement/test documentées.
+2. `.ai/DECISIONS.md` : décisions de conception explicitement confirmées par le code ou la documentation.
+3. `.ai/STATE.md` : fonctionnalités déjà présentes, travaux en cours et prochaines étapes.
+
+Ne modifie aucun fichier. Retourne le contenu Markdown complet de chaque fichier, séparément, prêt à copier-coller. N'invente aucune information : indique « à confirmer » si un fait n'est pas vérifiable. Ne déduis pas les tâches en cours uniquement à partir du code. N'inclus aucun secret, mot de passe ni contenu de fichier `.env`.
+---
+""",
 }
 
 HANDOFF_HEADER = (

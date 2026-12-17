@@ -19,6 +19,33 @@
   handoff.md     last generated block / dernier bloc généré
 ```
 
+## Quick start / Démarrage rapide (Windows)
+
+**FR** - `ctxsync` est un outil en ligne de commande : il ne lance pas de serveur ni de fenêtre. Ouvre PowerShell dans le dossier du projet que tu veux préparer, puis lance :
+
+```powershell
+python "C:\chemin\vers\ctxsync\ctxsync.py" --help
+python "C:\chemin\vers\ctxsync\ctxsync.py" init
+```
+
+Remplace le chemin par l'emplacement réel de `ctxsync.py`. `init` crée `.ai/` dans le dossier courant et ajoute automatiquement `.ai/` au `.gitignore`. Complète les fichiers dans `.ai/`, puis lance :
+
+```powershell
+python "C:\chemin\vers\ctxsync\ctxsync.py" sync
+```
+
+Si tu as configuré le raccourci PowerShell ci-dessous, tu peux remplacer `python "C:\chemin\vers\ctxsync\ctxsync.py"` par `ctxsync`.
+
+**EN** - `ctxsync` is a command-line tool; it does not start a server or open a window. Open PowerShell in the project folder you want to prepare and run:
+
+```powershell
+python "C:\path\to\ctxsync\ctxsync.py" --help
+python "C:\path\to\ctxsync\ctxsync.py" init
+python "C:\path\to\ctxsync\ctxsync.py" sync
+```
+
+Replace the path with the actual location of `ctxsync.py`. `init` creates `.ai/` in the current folder and automatically adds `.ai/` to `.gitignore`. Fill in the files in `.ai/` before running `sync`.
+
 ## Install / Installation (Windows)
 
 1. Install Python 3.9+ (check "Add to PATH").
@@ -36,6 +63,16 @@ Shortcut / Raccourci : create `C:\tools\ctxsync\ctxsync.bat` containing / conten
 ```
 
 and add `C:\tools\ctxsync` to your PATH. Then just type `ctxsync ...`.
+
+PowerShell shortcut / Raccourci PowerShell : add this function to `$PROFILE` to use `ctxsync` without typing `python` and the script path each time:
+
+```powershell
+function ctxsync {
+    python "C:\tools\ctxsync\ctxsync.py" @args
+}
+```
+
+Save the profile and start a new PowerShell terminal, or reload it with `. $PROFILE`.
 
 ## Commands / Commandes
 
@@ -67,4 +104,4 @@ Global option / Option globale : `--lang en|fr|both` (CLI messages / messages du
   **FR** - Si le budget est trop petit, les sections sont tronquées dans cet ordre : PROJECT, STATE, DECISIONS, arborescence, fichiers, diff.
 - **EN** - Without `tiktoken`, tokens are estimated (characters / 4).
   **FR** - Sans `tiktoken`, les tokens sont estimés (caractères / 4).
-- Add `.ai/handoff.md` to `.gitignore`. Generated files (`CLAUDE.md`, etc.) can be committed.
+- `ctxsync init` adds `.ai/` to the project's `.gitignore`, keeping its local context and handoff out of Git. Generated instruction files (`CLAUDE.md`, etc.) can be committed.

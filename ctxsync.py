@@ -279,10 +279,16 @@ def cmd_init(args):
             info(f"  created {name}", f"  {name} cree")
     if not (ai / CONFIG_FILE).exists():
         save_cfg(root, {"last_handoff": None})
+    gitignore = root / ".gitignore"
+    gitignore_content = gitignore.read_text(encoding="utf-8") if gitignore.exists() else ""
+    if ".ai/" not in gitignore_content.splitlines():
+        separator = "" if not gitignore_content or gitignore_content.endswith(("\n", "\r")) else "\n"
+        gitignore.write_text(gitignore_content + separator + ".ai/\n", encoding="utf-8")
+        info("Added .ai/ to .gitignore.", "Ajout de .ai/ dans .gitignore.")
+    else:
+        info(".ai/ is already in .gitignore.", ".ai/ est deja dans .gitignore.")
     info(f"Done. Edit the files in {AI_DIR}/ then run `ctxsync sync`.",
          f"Termine. Modifie les fichiers de {AI_DIR}/ puis lance `ctxsync sync`.")
-    info(f"Tip: add {AI_DIR}/{HANDOFF_FILE} to .gitignore.",
-         f"Astuce : ajoute {AI_DIR}/{HANDOFF_FILE} a .gitignore.")
 
 
 def cmd_sync(args):

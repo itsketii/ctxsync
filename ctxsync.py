@@ -36,10 +36,10 @@ SKIP_DIRS = {
 }
 
 TARGETS = {
-    "agents": "AGENTS.md",
-    "claude": "CLAUDE.md",
-    "gemini": "GEMINI.md",
-    "copilot": ".github/copilot-instructions.md",
+    "agents": ".ai/generated/AGENTS.md",
+    "claude": ".ai/generated/CLAUDE.md",
+    "gemini": ".ai/generated/GEMINI.md",
+    "copilot": ".ai/generated/copilot-instructions.md",
 }
 
 TEMPLATES = {

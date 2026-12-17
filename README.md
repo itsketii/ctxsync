@@ -18,6 +18,7 @@
   PROMPT.md      prompt to draft the three context files / prompt pour rédiger les trois fichiers
   config.json    internal (last handoff) / interne
   handoff.md     last generated block / dernier bloc généré
+  generated/     generated assistant instructions / instructions générées
 ```
 
 ## Quick start / Démarrage rapide (Windows)
@@ -46,9 +47,9 @@ ctxsync init
 
 ### What gets changed / Ce qui est modifié
 
-**FR** - Les commandes agissent dans le dossier courant du terminal. `init` crée les modèles manquants dans `.ai/` et conserve ceux qui existent déjà. Le fichier `.ai/PROMPT.md` fournit une demande à copier dans une IA pour obtenir un brouillon des trois fichiers de contexte ; il ne les remplit pas lui-même. `sync` lit uniquement `.ai/PROJECT.md`, `.ai/DECISIONS.md` et `.ai/STATE.md`, puis génère `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` et `.github/copilot-instructions.md`. Il remplace le contenu existant de ces fichiers générés. Pour éviter de perdre du contenu manuel, mets-le dans les fichiers sources `.ai/`.
+**FR** - Les commandes agissent dans le dossier courant du terminal. `init` crée les modèles manquants dans `.ai/` et conserve ceux qui existent déjà. Le fichier `.ai/PROMPT.md` fournit une demande à copier dans une IA pour obtenir un brouillon des trois fichiers de contexte ; il ne les remplit pas lui-même. `sync` lit uniquement `.ai/PROJECT.md`, `.ai/DECISIONS.md` et `.ai/STATE.md`, puis génère les quatre instructions dans `.ai/generated/`. Comme `.ai/` est ignoré par Git, ces fichiers restent locaux et ne sont pas partagés avec le dépôt. Ils ne seront donc pas chargés automatiquement par Copilot, Claude ou Gemini aux emplacements standard. `sync` remplace les fichiers générés existants dans `.ai/generated/`. Pour les partager ou permettre le chargement automatique, il faudra les copier vers les chemins standard et les ajouter au dépôt.
 
-**EN** - Commands operate in the terminal's current directory. `init` creates missing `.ai/` templates and keeps existing ones. `.ai/PROMPT.md` provides a prompt to copy into an AI to get drafts for the three context files; it does not fill them itself. `sync` reads only `.ai/PROJECT.md`, `.ai/DECISIONS.md`, and `.ai/STATE.md`, then generates `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md`, replacing existing contents of those generated files. Keep manual content in the `.ai/` source files.
+**EN** - Commands operate in the terminal's current directory. `init` creates missing `.ai/` templates and keeps existing ones. `.ai/PROMPT.md` provides a prompt to copy into an AI to get drafts for the three context files; it does not fill them itself. `sync` reads only `.ai/PROJECT.md`, `.ai/DECISIONS.md`, and `.ai/STATE.md`, then generates all four instruction files in `.ai/generated/`. Since `.ai/` is Git-ignored, these files stay local and are not shared with the repository. They will therefore not be loaded automatically by Copilot, Claude, or Gemini from their standard locations. `sync` replaces existing generated files in `.ai/generated/`. To share or enable automatic loading, copy them to the standard paths and add them to the repository.
 
 ### Internet / Internet
 
@@ -76,7 +77,7 @@ Ajoute ce dossier au `PATH` de Windows, puis ouvre un nouveau terminal. Lance `c
 | Command                                                 | EN                                                                                        | FR                                                                                                |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `ctxsync init`                                        | Create `.ai/` with templates and add it to `.gitignore`                               | Crée `.ai/` avec des modèles et l'ajoute au `.gitignore`                                    |
-| `ctxsync sync`                                        | Generate `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | Génère les 4 fichiers d'instructions                                                            |
+| `ctxsync sync`                                        | Generate four instruction files in `.ai/generated/` | Génère les quatre fichiers d'instructions dans `.ai/generated/` |
 | `ctxsync sync --only claude gemini`                   | Only some targets (`agents claude gemini copilot`)                                      | Seulement certaines cibles                                                                        |
 | `ctxsync handoff`                                     | Build a compact block (default 3000 tokens)                                               | Construit un bloc compact (3000 tokens par défaut)                                               |
 | `ctxsync handoff --max 1500 --files a.py b.py --copy` | Token budget, files to include, copy to clipboard                                         | Budget, fichiers à inclure, copie presse-papiers                                                 |
@@ -88,7 +89,7 @@ Global option / Option globale : `--lang en|fr|both` (CLI messages / messages du
 ## Workflow
 
 1. `ctxsync init`, use `.ai/PROMPT.md` to get drafts, then review and save them in `.ai/PROJECT.md`, `.ai/DECISIONS.md`, and `.ai/STATE.md` (once / une fois).
-2. `ctxsync sync` - AI tools that read project files (Claude Code, Copilot, Gemini/Antigravity...) now know the project.
+2. `ctxsync sync` - generates local instruction files in `.ai/generated/`. They are not loaded automatically from there; copy them to the standard paths if you want an assistant to discover them automatically.
 3. Switching to a web chat / Pour un chat web : `ctxsync handoff --files <files you work on> --copy`, then paste. / puis colle.
 4. End of session / Fin de session : `ctxsync wrapup --copy`, paste into the AI, then run `ctxsync save` and paste its answer. On Windows, finish input with Ctrl+Z then Enter; on macOS/Linux, use Ctrl+D. Copy any new decisions into `DECISIONS.md`.
 5. Next AI / IA suivante : go to step 3. / retour à l'étape 3.
@@ -101,4 +102,4 @@ Global option / Option globale : `--lang en|fr|both` (CLI messages / messages du
   **FR** - Si le budget est trop petit, les sections sont tronquées dans cet ordre : PROJECT, STATE, DECISIONS, arborescence, fichiers, diff.
 - **EN** - Without `tiktoken`, tokens are estimated (characters / 4).
   **FR** - Sans `tiktoken`, les tokens sont estimés (caractères / 4).
-- `ctxsync init` adds `.ai/` to the project's `.gitignore`, keeping its local context and handoff out of Git. Generated instruction files (`CLAUDE.md`, etc.) can be committed.
+- `ctxsync init` adds `.ai/` to the project's `.gitignore`, keeping its local context, handoff, and generated instructions out of Git.
